@@ -1,52 +1,44 @@
 
 
-import java.util.Random; // va messo l'import giusto
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 
 public class CiboBuono extends Cibo {
 
-    private int crescita;
+    private int valore;
 
-    public CiboBuono(int X, int Y,int d ) {
+    private int dimensione;
 
-        super(X, Y, d);
+    public CiboBuono(int x, int y, int valore) {
 
-        Random random = new Random();
+        super(x, y);
 
-        crescita = random.nextInt(3) + 1;
+        this.valore = valore;
 
-        if (crescita == 1) {
+        if (valore == 1) {
+
             dimensione = 15;
         }
+        else if (valore == 2) {
 
-        else if (crescita == 2) {
-            dimensione = 20;
+            dimensione = 25;
         }
-
         else {
-            dimensione = 30;
+
+            dimensione = 35;
         }
     }
 
-    public int getCrescita() {
-        return crescita;
-    }
-/* 
     @Override
     public void disegna(GraphicsContext gc) {
 
-        if (crescita == 1) {
-            gc.setFill(Color.GREEN);
-        }
-
-        else if (crescita == 2) {
-            gc.setFill(Color.YELLOW);
-        }
-
-        else {
-            gc.setFill(Color.BLUE);
-        }
+        gc.setFill(Color.YELLOW);
 
         gc.fillOval(x, y, dimensione, dimensione);
-    } */
+    }
 
+    public int getValore() {
+
+        return valore;
+    }
 }

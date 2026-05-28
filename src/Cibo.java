@@ -1,28 +1,27 @@
-import java.util.*;// va messo un import giusto
+import javafx.scene.canvas.GraphicsContext;
 
 public abstract class Cibo {
 
-    protected int posizioneX;
-    protected int posizioneY;
-    protected int dimensione;
+    protected int x;
 
-    public Cibo(int X, int eY, int d){}
-        this.posizioneX = X
-        this.posizioneY = Y;
-        this.dimensione = d;
+    protected int y;
+
+    public Cibo(int x, int y) {
+
+        this.x = x;
+
+        this.y = y;
     }
 
-    public int getPosizioneX() {
-        return posizioneX;
+    public abstract void disegna(GraphicsContext gc);
+
+    public int getX() {
+
+        return x;
     }
 
-    public int getPosizioneY() {
-        return posizioneY;
-    }
+    public int getY() {
 
-    public int getDimensione() {
-        return dimensione;
+        return y;
     }
-
-  //  public abstract void disegna(GraphicsContext gc); 
 }
